@@ -8,10 +8,6 @@
   --third-form-color: rgb(154, 158, 171);
 }
 
-
-
-
-
 main {
   margin: 20px 40px;
   width: 850px;
@@ -26,23 +22,10 @@ section {
   padding: 10px 20px;
   width: 100%;
 
-  /* border: 2px solid var(--border-color);
-  border-radius: 20px; */
-
   display: flex;
   gap: 10px;
   justify-content: space-between;
 }
-
-
-
-
-
-.nameBox {}
-
-
-
-
 .nameBox, .date {
   display: flex;
   gap: 10px;
@@ -105,6 +88,7 @@ form {
   display: flex;
   gap: 20px;
   flex-direction: row;
+  justify-content: space-between;
 }
 
 .practicalExperience > div > div > div:last-child {
@@ -128,14 +112,6 @@ form {
 .buttonPanel > button {
   width: 80px;
 }
-
-
-
-
-
-
-
-
 
 label {
   font-weight: 600;
@@ -186,10 +162,6 @@ textarea[readonly] {
 
   cursor: default;
 }
-
-
-
-
 
 button {
   padding: 10px 20px;

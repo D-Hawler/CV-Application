@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Input } from './InputBoxes';
 import { Button } from './Button';
 
-import './ContactInformation.module.css';
+function ContactInformation({ className, locked }) {
+  const [isReadOnly, setIsReadOnly] = useState(locked);
 
-function ContactInformation({ className }) {
-  const [isReadOnly, setIsReadOnly] = useState(false);
+  useEffect(() => {
+    setIsReadOnly(locked);
+  }, [locked]);
 
   const handleLockInputs = () => {
     setIsReadOnly(prev => !prev);

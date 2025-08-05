@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Input } from './InputBoxes';
 import { Button } from './Button';
 
-function EducationInformation({ className }) {
-  const [isReadOnly, setIsReadOnly] = useState(false);
+function EducationInformation({ className, locked }) {
+  const [isReadOnly, setIsReadOnly] = useState(locked);
+
+  useEffect(() => {
+    setIsReadOnly(locked);
+  }, [locked]);
 
   const handleLockInputs = () => {
     setIsReadOnly(prev => !prev);

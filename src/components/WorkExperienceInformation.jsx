@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { WorkInput, TextArea } from './InputBoxes';
 import { Button } from './Button';
 
-function WorkExperienceInformation({ className }) {
+function WorkExperienceInformation({ className, locked }) {
  const [workForms, setWorkForms] = useState([
     {
       companyName: '',
@@ -44,6 +44,7 @@ function WorkExperienceInformation({ className }) {
           data={form}
           onChange={(field, value) => handleChange(index, field, value)}
           onDelete={() => handleDeleteForm(index)}
+          locked={locked}
         />
     ))) : (
       <p>No work experience yet</p>
@@ -52,8 +53,12 @@ function WorkExperienceInformation({ className }) {
   </form>;
 };
 
-function WorkForm({ data, onChange, onDelete }) {
+function WorkForm({ data, onChange, onDelete, locked }) {
   const [isReadOnly, setIsReadOnly] = useState(false);
+
+  useEffect(() => {
+    setIsReadOnly(locked);
+  }, [locked]);
 
   const handleLockInputs = () => {
     setIsReadOnly(prev => !prev);
@@ -69,6 +74,7 @@ function WorkForm({ data, onChange, onDelete }) {
           onChange={(e) => onChange('companyName', e.target.value)}
           props={{
             type: 'text',
+            placeholder: 'Enter Company name',
           }}
         />
         <WorkInput
@@ -78,6 +84,7 @@ function WorkForm({ data, onChange, onDelete }) {
           onChange={(e) => onChange('position', e.target.value)}
           props={{
             type: 'text',
+            placeholder: 'Enter the position held',
           }}
         />
       </div>
